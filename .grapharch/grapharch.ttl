@@ -1,0 +1,54 @@
+# How GraphArch builds the website. The files of the OMG stay as they are: what we add about them is here.
+@prefix ga: <https://ekgf.org/ontology/grapharch#> .
+@prefix ekgf: <https://ekgf.org/ontology/grapharch/theme/ekgf#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+[] a ga:Project ;
+    dct:title "Commons Ontology Library" ;
+    ga:publicationUrl <https://ekgf.org/omg-commons/> ;
+    ga:theme <urn:ekgf:omg-copies:theme> ;
+    # A PDF would not say that this is a copy: the sentence below is only on the website.
+    ga:disableRenderer ga:TypstRenderer .
+
+# EKGF's style without the logo of the OMG, because this is not a website of the OMG.
+<urn:ekgf:omg-copies:theme> a ga:Theme ;
+    ga:baseTheme ga:EkgfTheme ;
+    ga:umbrella <urn:ekgf:omg-copies:umbrella> ;
+    ga:siteFooter <urn:ekgf:omg-copies:footer> .
+<urn:ekgf:omg-copies:umbrella> a ga:Umbrella ;
+    dct:title "EKGF" ;
+    ga:brandLogo ekgf:brand ;
+    ga:headerLink ekgf:about, ekgf:quadrants, ekgf:resources, ekgf:membership, ekgf:contact ;
+    ga:umbrellaMember ekgf:member-grapharch, ekgf:member-dprod, ekgf:member-triplify, ekgf:member-ekg-ontologies,
+        ekgf:member-method, ekgf:member-catalog, ekgf:member-maturity, ekgf:member-principles .
+<urn:ekgf:omg-copies:footer> a ga:SiteFooter ;
+    ga:footerGroup ekgf:footer-about, ekgf:footer-documentation, ekgf:footer-resources, ekgf:footer-connect ;
+    ga:footerNote <urn:ekgf:omg-copies:note>, ekgf:footer-credits .
+<urn:ekgf:omg-copies:note> ga:order 1 ;
+    dct:description "Convenience copy by EKGF. The official version of the Commons Ontology Library is published by the Object Management Group (OMG) at [omg.org/spec/Commons](https://www.omg.org/spec/Commons/)." .
+
+# The official file of each ontology.
+<https://www.omg.org/spec/Commons/MappingDatesAndTimesToOWLTime/> dct:source <https://www.omg.org/spec/Commons/20220501/MappingDatesAndTimesToOWLTime.rdf> .
+<https://www.omg.org/spec/Commons/CodesAndCodeSets/> dct:source <https://www.omg.org/spec/Commons/20221101/CodesAndCodeSets.rdf> .
+<https://www.omg.org/spec/Commons/Collections/> dct:source <https://www.omg.org/spec/Commons/20221101/Collections.rdf> .
+<https://www.omg.org/spec/Commons/ContextualIdentifiers/> dct:source <https://www.omg.org/spec/Commons/20221101/ContextualIdentifiers.rdf> .
+<https://www.omg.org/spec/Commons/Identifiers/> dct:source <https://www.omg.org/spec/Commons/20221101/Identifiers.rdf> .
+<https://www.omg.org/spec/Commons/TextDatatype/> dct:source <https://www.omg.org/spec/Commons/20221101/TextDatatype.rdf> .
+<https://www.omg.org/spec/Commons/RolesAndCompositions/> dct:source <https://www.omg.org/spec/Commons/20230801/RolesAndCompositions.rdf> .
+<https://www.omg.org/spec/Commons/Classifiers/> dct:source <https://www.omg.org/spec/Commons/20240801/Classifiers.rdf> .
+<https://www.omg.org/spec/Commons/QuantitiesAndUnits/> dct:source <https://www.omg.org/spec/Commons/20240801/QuantitiesAndUnits.rdf> .
+<https://www.omg.org/spec/Commons/AboutCommons/> dct:source <https://www.omg.org/spec/Commons/20250801/AboutCommons.rdf> .
+<https://www.omg.org/spec/Commons/AnnotationVocabulary/> dct:source <https://www.omg.org/spec/Commons/20250801/AnnotationVocabulary.rdf> .
+<https://www.omg.org/spec/Commons/BusinessAuthorizations/> dct:source <https://www.omg.org/spec/Commons/20250801/BusinessAuthorizations.rdf> .
+<https://www.omg.org/spec/Commons/ContextualDesignators/> dct:source <https://www.omg.org/spec/Commons/20250801/ContextualDesignators.rdf> .
+<https://www.omg.org/spec/Commons/DatesAndTimes/> dct:source <https://www.omg.org/spec/Commons/20250801/DatesAndTimes.rdf> .
+<https://www.omg.org/spec/Commons/Designators/> dct:source <https://www.omg.org/spec/Commons/20250801/Designators.rdf> .
+<https://www.omg.org/spec/Commons/Documents/> dct:source <https://www.omg.org/spec/Commons/20250801/Documents.rdf> .
+<https://www.omg.org/spec/Commons/Languages/> dct:source <https://www.omg.org/spec/Commons/20250801/Languages.rdf> .
+<https://www.omg.org/spec/Commons/Locations/> dct:source <https://www.omg.org/spec/Commons/20250801/Locations.rdf> .
+<https://www.omg.org/spec/Commons/Organizations/> dct:source <https://www.omg.org/spec/Commons/20250801/Organizations.rdf> .
+<https://www.omg.org/spec/Commons/PartiesAndSituations/> dct:source <https://www.omg.org/spec/Commons/20250801/PartiesAndSituations.rdf> .
+<https://www.omg.org/spec/Commons/RegistrationAuthorities/> dct:source <https://www.omg.org/spec/Commons/20250801/RegistrationAuthorities.rdf> .
+<https://www.omg.org/spec/Commons/RegulatoryAgencies/> dct:source <https://www.omg.org/spec/Commons/20250801/RegulatoryAgencies.rdf> .
+<https://www.omg.org/spec/Commons/SitesAndFacilities/> dct:source <https://www.omg.org/spec/Commons/20250801/SitesAndFacilities.rdf> .
+<https://www.omg.org/spec/Commons/StructuredCollections/> dct:source <https://www.omg.org/spec/Commons/20250801/StructuredCollections.rdf> .
