@@ -3,6 +3,17 @@
 The ontologies in this repository are the work of the Object Management Group and the other copyright holders below.
 They are under the MIT license; see [LICENSE](LICENSE). Each file keeps its own copyright lines.
 
+## The edition in the style of the OMG
+
+Two parts of this repository are not under the MIT license:
+
+- `edition/project.ttl`: the text of the notices, the preface, the clauses and the annexes, and the logo.
+- `edition/figures/*.png`: all figures.
+
+The text and the figures come from the OMG's published specification
+[formal/26-06-05](https://www.omg.org/spec/Commons/1.3/PDF), and its terms and conditions apply. `edition/project.ttl`
+has them in full. The logo comes from the OMG's website, and is a trademark of the Object Management Group.
+
 ## Commons Ontology Library 1.3
 
 - Copyright (c) 2011-2024 Thematix Partners LLC

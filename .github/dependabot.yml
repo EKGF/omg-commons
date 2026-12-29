@@ -11,3 +11,12 @@ updates:
     commit-message:
       prefix: build
       include: scope
+  - package-ecosystem: cargo
+    directory: /edition/comparison
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: build
+      include: scope

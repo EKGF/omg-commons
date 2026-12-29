@@ -25,9 +25,16 @@ library, for example for parties, dates, documents and identifiers.
 3. Change the table below, `NOTICE.md`, `copies.toml` and `.grapharch/grapharch.ttl`.
 4. Run `python3 -B scripts/check_copies.py`. It says what does not fit.
 
+## The edition in the style of the OMG
+
+[edition](edition/README.md) makes a PDF of this library that looks like the formal specification of the OMG, and
+compares the two. EKGF makes it with GraphArch: the OMG did not publish or approve it. It is not on the website, because
+it has the logo and the cover of the OMG.
+
 ## License
 
-The ontologies are under the [MIT license](LICENSE). [NOTICE.md](NOTICE.md) names the copyright holders.
+The ontologies are under the [MIT license](LICENSE). [NOTICE.md](NOTICE.md) names the copyright holders,
+and says which terms apply to the text and the figures of the edition.
 
 ## The files
 
