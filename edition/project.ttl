@@ -93,7 +93,9 @@ ex:number-row dct:title "OMG Document Number:" ; ga:field "documentNumber" ; ga:
 ex:reference-row dct:title "Normative reference:" ; ga:field "latestVersion" ; ga:order 2 .
 ex:edition-row dct:title "Edition:" ; ga:field "publicationStatus" ; ga:order 3 .
 
-# OMG is the publisher (EKGF is an OMG department). The logo is OMG's own
+# Only for the look of the cover, the OMG is the publisher of both targets. EKGF
+# made this edition, as the row "Edition:" says: don't use this for the website.
+# The logo is OMG's own
 # https://www.omg.org/images/logos/OMG-logo-web-sm.svg, unmodified
 # (SHA-256 16869bd64078bd6068bb5fa3e029ed7faff201a91c3c9a79831708dca931dae0).
 ex:omg a gov:Authority ; <https://ekgf.org/ontology/grapharch#slug> "omg"; rdfs:label "Object Management Group"; ga:shortName "OMG";
