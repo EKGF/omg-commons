@@ -60,3 +60,7 @@
 <https://www.omg.org/spec/Commons/RegulatoryAgencies/> dct:source <https://www.omg.org/spec/Commons/20250801/RegulatoryAgencies.rdf> .
 <https://www.omg.org/spec/Commons/SitesAndFacilities/> dct:source <https://www.omg.org/spec/Commons/20250801/SitesAndFacilities.rdf> .
 <https://www.omg.org/spec/Commons/StructuredCollections/> dct:source <https://www.omg.org/spec/Commons/20250801/StructuredCollections.rdf> .
+
+# Family "Commons", described in https://github.com/EKGF/.github/blob/main/.grapharch/families.ttl
+<https://github.com/EKGF/omg-commons> a artgov:Repository ;
+    artgov:inFamily <urn:uuid:9e275f6d-d575-4eee-a57f-61e732c5b4fb> .
