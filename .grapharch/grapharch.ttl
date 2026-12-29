@@ -11,7 +11,9 @@
     ga:theme <urn:ekgf:omg-copies:theme> ;
     # Every page and every PDF says that this is a copy, and links to the official version.
     ga:publisher <urn:uuid:6c1408aa-039c-42f9-8dee-9c3f0009d61a> ;
-    ga:unofficialCopyOf <https://www.omg.org/spec/Commons/> .
+    ga:unofficialCopyOf <https://www.omg.org/spec/Commons/> ;
+    # The edition in the style of the OMG is a project of its own, and is not on the website.
+    ga:excludeSourcePath "edition" .
 
 <https://www.omg.org/spec/Commons/> dct:title "Commons Ontology Library"@en ;
     dct:publisher <urn:uuid:c4c86ff8-f93e-4463-aef2-ab5f9511a7eb> .

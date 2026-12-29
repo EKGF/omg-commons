@@ -1,0 +1,23 @@
+[package]
+name = "commons-comparison"
+description = "Compares the Commons edition that GraphArch makes with the OMG's formal specification"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1.0.97"
+hayro = { version = "0.10.0", default-features = false, features = ["embed-fonts"] }
+hex = "0.4"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+sha2 = "0.11.1"
+
+[lints.rust]
+warnings = "deny"
+
+# Rendering the pages takes minutes without it.
+[profile.dev.package."*"]
+opt-level = 2
+
+[workspace]

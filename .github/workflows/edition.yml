@@ -1,0 +1,57 @@
+name: Edition
+# Makes the edition in the style of the OMG, and compares it with the OMG's formal specification.
+on:
+  pull_request:
+    paths: &paths
+      - "edition/**"
+      - "2*/**"
+      - ".github/workflows/edition.yml"
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: edition-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install the latest verified GraphArch release
+        id: grapharch
+        uses: EKGF/grapharch/.github/actions/grapharch@latest
+        with:
+          mode: install
+      - name: Make the edition
+        env:
+          GRAPHARCH: ${{ steps.grapharch.outputs.binary-path }}
+        run: python3 -B edition/build.py --grapharch "$GRAPHARCH"
+      # The OMG's website refuses programs. The comparison checks the digest of this copy.
+      - name: Get the formal specification
+        run: >-
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 120
+          --output output/formal-26-06-05.pdf
+          https://web.archive.org/web/20261017231214id_/https://www.omg.org/spec/Commons/1.3/PDF
+      - name: Test the comparison
+        run: cargo test --locked --manifest-path edition/comparison/Cargo.toml
+      - name: Compare
+        run: >-
+          cargo run --locked --manifest-path edition/comparison/Cargo.toml --
+          output/edition/pdf/omg-spec-omg-commons.pdf output/formal-26-06-05.pdf output/comparison
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: comparison
+          path: output/comparison
+          if-no-files-found: ignore
+      - name: Show the report
+        if: ${{ !cancelled() }}
+        run: if [ -f output/comparison/report.md ]; then cat output/comparison/report.md >> "$GITHUB_STEP_SUMMARY"; fi
